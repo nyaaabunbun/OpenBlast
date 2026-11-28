@@ -220,8 +220,10 @@ def si(s):
     return pool.index(s)
 STR, INT, BOOL, REF, HEX = 0x03, 0x10, 0x12, 0x01, 0x11
 FULLSCREEN = 0x01030007  # @android:style/Theme.NoTitleBar.Fullscreen
-tree = ("manifest", [(None, "package", STR, PKG), (NS, "versionCode", INT, 1), (NS, "versionName", STR, "1.0")], [
+VERSION_CODE, VERSION_NAME = 2, "1.1"
+tree = ("manifest", [(None, "package", STR, PKG), (NS, "versionCode", INT, VERSION_CODE), (NS, "versionName", STR, VERSION_NAME)], [
     ("uses-sdk", [(NS, "minSdkVersion", INT, 21), (NS, "targetSdkVersion", INT, 29)], []),
+    ("uses-permission", [(NS, "name", STR, "android.permission.VIBRATE")], []),
     ("application", [(NS, "label", STR, "Open Blast"), (NS, "icon", REF, ICON_ID), (NS, "theme", REF, FULLSCREEN),
                      (NS, "hardwareAccelerated", BOOL, True)], [
         ("activity", [(NS, "name", STR, ACT), (NS, "exported", BOOL, True), (NS, "screenOrientation", INT, 1),
