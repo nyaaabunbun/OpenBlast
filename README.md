@@ -8,6 +8,7 @@ A block-placing puzzle game for the browser and Android. Drag pieces onto an 8×
 - **Combos you can keep.** Each line clear raises the combo multiplier (×1, ×2, ×3…). The combo resets only if a whole set of three goes by without a clear. While a combo is live, every new set is guaranteed to be able to continue it.
 - **37 piece shapes**: singles, bars of 2 to 5 in both directions, 2×2, 2×3, 3×2, a rare 3×3, small and large L shapes, T, S and Z.
 - **5 difficulties**: Breeze, Easy, Normal, Hard and Insane. Each changes the piece mix, how protected your combo is, undo and hint limits, and a score multiplier (×0.5 to ×2), and keeps its own best score and game in progress.
+- **6 animation styles**: Blast, Smooth, Pixel, Neon, Shatter and Jelly. Each changes landings, clears, particles, screen shake, popups and how new pieces arrive, with a live preview in Settings.
 - **9 themes**: Rainbow, Grayscale, Ocean, Sunset, Forest, Arcade, Aurora, Candy and Paper.
 - **Sound effects** synthesised in the browser (no audio files) in 8 packs: Arcade, Chimes, 8-bit, Soft, Synthwave, Marimba, Bubbles and Lo-fi. Volume control, plus vibration on phones.
 - **Callouts** that reward combos (On fire!, Unstoppable!…), speed, clutch saves, cross clears, perfect sets (+100 bonus), clean-set streaks, score milestones, a new best and time played.

@@ -76,7 +76,59 @@ h1{font:400 clamp(30px,calc(var(--cw,400px)*.085),56px)/1.05 "Archivo Black",Imp
 @keyframes deal{from{transform:translateY(30px) scale(.4) rotate(-12deg);opacity:0}}
 .drag{position:fixed;left:0;top:0;display:grid;pointer-events:none;z-index:9;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 .drag i{display:block}
-#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+/* animation packs: Blast is the default rules above; the others override per piece of motion */
+[data-anim=smooth] .c.land::before{animation:landS .38s ease-out}
+@keyframes landS{from{opacity:.15;transform:scale(.86)}}
+[data-anim=smooth] .c.clr::before{animation:clrS .55s ease-in forwards;animation-delay:var(--d,0ms)}
+@keyframes clrS{30%{filter:brightness(1.6)}100%{opacity:0;transform:scale(.9)}}
+[data-anim=smooth] .mini.fresh{animation:dealS .55s ease-out both;animation-delay:var(--d,0ms)}
+@keyframes dealS{from{opacity:0;transform:translateY(14px)}}
+[data-anim=smooth] #pop .ch{animation:chS .45s ease-out both;animation-delay:calc(var(--i)*22ms)}
+@keyframes chS{from{opacity:0;transform:translateY(.35em)}}
+[data-anim=pixel] .c.land::before{animation:landP .3s steps(3)}
+@keyframes landP{0%{transform:scale(1.3)}100%{transform:none}}
+[data-anim=pixel] .c.clr::before{animation:clrP .48s steps(4) forwards;animation-delay:var(--d,0ms)}
+@keyframes clrP{0%{filter:brightness(2.2)}50%{transform:scale(.6);filter:brightness(1.5)}100%{transform:scale(0);opacity:0}}
+[data-anim=pixel] .mini.fresh{animation:dealP .4s steps(4) both;animation-delay:var(--d,0ms)}
+@keyframes dealP{from{transform:translateY(28px);opacity:0}}
+[data-anim=pixel] #pop .ch{animation:chP .32s steps(3) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes chP{from{transform:translateY(-.8em);opacity:0}}
+[data-anim=pixel] #pop{filter:drop-shadow(3px 3px 0 #000)}
+[data-anim=pixel] .co{animation-timing-function:steps(4),steps(3)}
+[data-anim=neon] .c.f::before{box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.32),0 0 16px 1px var(--g)}
+[data-anim=neon] .c.land::before{animation:landN .55s ease-out}
+@keyframes landN{0%{box-shadow:0 0 34px 10px var(--g);filter:brightness(2.4)}}
+[data-anim=neon] .c.clr::before{animation:clrN .65s ease-out forwards;animation-delay:var(--d,0ms)}
+@keyframes clrN{30%{filter:brightness(3);box-shadow:0 0 34px 12px var(--g)}100%{opacity:0;filter:brightness(4) blur(5px);transform:scale(1.35)}}
+[data-anim=neon] .beam{animation-duration:.95s}
+[data-anim=neon] .mini.fresh{animation:dealN .6s ease-out both;animation-delay:var(--d,0ms)}
+@keyframes dealN{0%{opacity:0;filter:brightness(3) blur(6px)}}
+[data-anim=neon] #pop .ch{animation:chN .65s ease-out both;animation-delay:calc(var(--i)*30ms)}
+@keyframes chN{0%{opacity:0;filter:blur(8px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(1.6)}}
+[data-anim=neon] #pop{filter:drop-shadow(0 0 8px var(--c4)) drop-shadow(0 0 18px var(--c6))}
+[data-anim=shatter] .c.land::before{animation:landSh .26s ease-in}
+@keyframes landSh{0%{transform:translateY(-35%);opacity:.5}80%{transform:translateY(5%)}}
+[data-anim=shatter] .c.clr::before{animation:clrSh .52s cubic-bezier(.5,0,1,.5) forwards;animation-delay:var(--d,0ms)}
+@keyframes clrSh{0%{transform:none}15%{transform:translate(2px,-3px) rotate(4deg);filter:brightness(1.9)}100%{transform:translateY(150%) rotate(var(--rot,25deg)) scale(.6);opacity:0}}
+[data-anim=shatter] .mini.fresh{animation:dealSh .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0ms)}
+@keyframes dealSh{from{transform:translateY(-40px) rotate(-10deg);opacity:0}}
+[data-anim=shatter] #pop .ch{animation:chSh .48s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--i)*24ms)}
+@keyframes chSh{from{transform:translateY(-1.3em) rotate(var(--r,10deg));opacity:0}}
+[data-anim=jelly] .c.land::before{animation:landJ .65s cubic-bezier(.3,1.6,.4,1)}
+@keyframes landJ{0%{transform:scale(1.35,.65)}30%{transform:scale(.85,1.2)}55%{transform:scale(1.08,.94)}75%{transform:scale(.97,1.03)}100%{transform:none}}
+[data-anim=jelly] .c.clr::before{animation:clrJ .58s ease-in forwards;animation-delay:var(--d,0ms)}
+@keyframes clrJ{0%{transform:none}25%{transform:scale(1.25,.75)}50%{transform:scale(.8,1.3)}100%{transform:scale(0,1.6);opacity:0}}
+[data-anim=jelly] .mini.fresh{animation:dealJ .7s cubic-bezier(.3,1.6,.4,1) both;animation-delay:var(--d,0ms)}
+@keyframes dealJ{0%{transform:scale(0)}40%{transform:scale(1.2,.8)}70%{transform:scale(.92,1.08)}}
+[data-anim=jelly] #pop .ch{animation:chJ .7s cubic-bezier(.3,1.6,.4,1) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes chJ{0%{transform:scale(0,1.6);opacity:0}40%{transform:scale(1.3,.7);opacity:1}70%{transform:scale(.9,1.1)}}
+.anims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.anim{background:var(--well);border:2px solid transparent;color:inherit;min-height:48px;font-size:14px;font-weight:700;padding:4px}
+.anim.sel{border-color:currentColor}
+#animInfo{font-size:14px;opacity:.85;margin:10px 0 8px;min-height:3em}
+.prev{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:var(--case);padding:6px;max-width:320px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 15%,transparent)}
+.prev .c{aspect-ratio:1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{background:var(--case);padding:clamp(8px,calc(var(--cw,400px)*.022),16px) 12px;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .stat b{color:var(--cink)!important;font:400 clamp(22px,calc(var(--cw,400px)*.065),40px)/1.1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
@@ -214,6 +266,10 @@ input[type=range]{width:140px;accent-color:var(--c5)}
   <p id="diffInfo"></p>
   <h3>Theme</h3>
   <div class="themes" id="themes"></div>
+  <h3>Animations</h3>
+  <div class="anims" id="anims"></div>
+  <p id="animInfo"></p>
+  <div class="prev" id="animPrev"></div>
   <h3>Sound and feel</h3>
   <div class="set"><label for="sSound">Sound effects</label><input type="checkbox" id="sSound"></div>
   <div class="set" style="display:block;padding:8px 0"><label>Sound pack<small>Tap to hear it</small></label><div class="packs" id="packs"></div></div>
@@ -265,7 +321,16 @@ const DIFFS={
   insane:{name:'Insane',w:[.3,.6,1,1.5,1.8,2.6],mult:2,undo:0,hints:0,grace:0,need:'never',fair:'each',
     info:'Big pieces. Each piece fits on its own, but all three together might not. No hints, no undo. Scores ×2.'}
 };
-const DEF={diff:'normal',pack:'arcade',theme:'rainbow',sound:true,volume:.7,vibrate:true,shake:true,particles:true,ghost:true,lift:'medium'};
+const ANIMS={
+  blast:{name:'Blast',parts:6,spark:3,grav:.28,decay:.017,shake:1,beam:1,info:'Punchy pops, light beams and confetti. The default.'},
+  smooth:{name:'Smooth',parts:3,spark:2,grav:.06,decay:.011,shake:0,beam:1,soft:1,info:'Gentle fades and drifting sparkles. No screen shake.'},
+  pixel:{name:'Pixel',parts:8,spark:0,grav:.4,decay:.02,shake:1,beam:0,pixel:1,info:'Stepped, retro motion with chunky pixel debris.'},
+  neon:{name:'Neon',parts:3,spark:9,grav:.04,decay:.013,shake:.6,beam:1,trail:1,info:'Glowing tiles, light trails and blurred flashes.'},
+  shatter:{name:'Shatter',parts:12,spark:1,grav:.5,decay:.012,shake:1.4,beam:0,shard:1,info:'Cleared tiles crack and fall as glass shards.'},
+  jelly:{name:'Jelly',parts:5,spark:2,grav:.22,decay:.016,shake:.5,beam:1,info:'Squishy, springy landings and wobbly clears.'}
+};
+const AN=()=>ANIMS[settings.anim]||ANIMS.blast;
+const DEF={anim:'blast',diff:'normal',pack:'arcade',theme:'rainbow',sound:true,volume:.7,vibrate:true,shake:true,particles:true,ghost:true,lift:'medium'};
 const LIFT={small:.9,medium:1.6,large:2.4};
 let settings={...DEF};
 try{Object.assign(settings,JSON.parse(localStorage.getItem('openblast-settings'))||{})}catch(e){}
@@ -295,6 +360,9 @@ function applyTheme(){
   document.documentElement.dataset.light=t.light?'1':'';
 }
 applyTheme();
+if(!ANIMS[settings.anim])settings.anim='blast';
+function applyAnim(){document.documentElement.dataset.anim=settings.anim}
+applyAnim();
 
 // ---- sound: everything synthesised with Web Audio, no files ----
 let ac=null;
@@ -502,24 +570,33 @@ function tweenScore(){
 const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
 function sizeFx(){const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)}
 sizeFx();
-function burst(k,col,n){
-  if(RM||!settings.particles)return;const b=cellEls[k].getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6;
-    parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:3+Math.random()*b.width*.22,r:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,c:Math.random()<.2?'#fff':col})}
-  for(let i=0;i<3;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:6+Math.random()*6,r:0,vr:.2,life:1,c:col,sp:1})}
+function burst(k,col,n,elx){
+  if(RM||!settings.particles)return;
+  const A=AN(),b=(elx||cellEls[k]).getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+  const cnt=Math.round(n*A.parts/6);
+  for(let i=0;i<cnt;i++){const a=A.shard?(-Math.PI/2+(Math.random()-.5)*2.2):Math.random()*Math.PI*2,v=(A.soft?1:2)+Math.random()*(A.soft?2.5:6);
+    parts.push({x:cx+(A.shard?(Math.random()-.5)*b.width*.6:0),y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(A.shard?1:A.soft?1:3),s:(A.shard?b.width*.28:3)+Math.random()*b.width*(A.pixel?.15:.22),
+      r:A.pixel?0:Math.random()*6,vr:A.pixel?0:(Math.random()-.5)*(A.shard?.25:.4),life:1,c:Math.random()<.2&&!A.shard?'#fff':col,g:A.grav,dk:A.decay,px:A.pixel,tri:A.shard})}
+  for(let i=0;i<A.spark;i++){const a=Math.random()*Math.PI*2,v=(A.trail?2:1)+Math.random()*(A.trail?4:3);
+    parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:(A.trail?4:6)+Math.random()*6,r:0,vr:.2,life:1,c:col,sp:1,g:A.grav*.5,dk:A.decay*1.8})}
   if(!raf)raf=requestAnimationFrame(tick);
 }
 let lastT=0;
 function tick(t){
   const dt=lastT?Math.min(3,(t-lastT)/16.67):1;lastT=t;
-  ctx.clearRect(0,0,innerWidth,innerHeight);
+  if(AN().trail){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(0,0,innerWidth,innerHeight);ctx.restore()}
+  else ctx.clearRect(0,0,innerWidth,innerHeight);
   parts=parts.filter(p=>p.life>0);
-  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.28*dt;p.vx*=Math.pow(.98,dt);p.r+=p.vr*dt;p.life-=(p.sp?.03:.017)*dt;
-    ctx.save();ctx.globalCompositeOperation=p.sp?'lighter':'source-over';ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
-    const sz=p.s*(p.sp?p.life:1);ctx.fillRect(-sz/2,-sz/2,sz,sz);ctx.restore()}
-  if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;lastT=0}
+  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=Math.pow(.98,dt);p.r+=p.vr*dt;p.life-=p.dk*dt;
+    ctx.save();ctx.globalCompositeOperation=p.sp?'lighter':'source-over';ctx.globalAlpha=Math.max(0,p.life);
+    const x=p.px?Math.round(p.x/4)*4:p.x,y=p.px?Math.round(p.y/4)*4:p.y;ctx.translate(x,y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+    const sz=p.px?Math.round(p.s/4)*4||4:p.s*(p.sp?p.life:1);
+    if(p.tri){ctx.beginPath();ctx.moveTo(-sz/2,sz/2);ctx.lineTo(sz/2,sz/3);ctx.lineTo(-sz/6,-sz/2);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-sz/2,sz/2-2,sz*.6,2)}
+    else ctx.fillRect(-sz/2,-sz/2,sz,sz);
+    ctx.restore()}
+  if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;lastT=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
 }
-function shake(n){if(!settings.shake)return;caseEl.classList.remove('shake1','shake2','shake3');void caseEl.offsetWidth;caseEl.classList.add('shake'+Math.min(3,n))}
+function shake(n){n=Math.round(n*AN().shake);if(!settings.shake||n<=0)return;caseEl.classList.remove('shake1','shake2','shake3');void caseEl.offsetWidth;caseEl.classList.add('shake'+Math.min(3,n))}
 
 function checkOver(){
   const left=tray.filter(Boolean);
@@ -532,7 +609,7 @@ function checkOver(){
 }
 function showPop(txt,sub){
   popEl.textContent='';const off=Math.random()*8|0;
-  [...txt].forEach((ch,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch===' '?'\u00a0':ch;sp.style.setProperty('--i',i);sp.style.setProperty('--k',SHADES[(i+off)%8]);popEl.append(sp)});
+  [...txt].forEach((ch,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=ch===' '?'\u00a0':ch;sp.style.setProperty('--i',i);sp.style.setProperty('--r',((Math.random()-.5)*50|0)+'deg');sp.style.setProperty('--k',SHADES[(i+off)%8]);popEl.append(sp)});
   if(sub){const sm=document.createElement('small');sm.textContent=sub;popEl.append(sm)}
   popEl.classList.remove('on');void popEl.offsetWidth;popEl.classList.add('on');
 }
@@ -547,7 +624,7 @@ function call(txt,big,delay){
 }
 const pickOne=a=>a[Math.random()*a.length|0];
 function beams(res,cc,cr){
-  if(RM)return;
+  if(RM||!AN().beam)return;
   const cr0=caseEl.getBoundingClientRect(),a=cellEls[0].getBoundingClientRect(),z=cellEls[63].getBoundingClientRect(),st=(z.left-a.left)/7;
   const mk=(cls,x,y,w,h,ox,oy,col)=>{const b=document.createElement('div');b.className='beam '+cls;Object.assign(b.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',transformOrigin:ox+' '+oy});b.style.setProperty('--g',col);caseEl.append(b);setTimeout(()=>b.remove(),900)};
   res.rows.forEach((row,i)=>mk('row',a.left-cr0.left,a.top-cr0.top+row*st,z.right-a.left,a.height,(cc/8*100)+'%','50%',SHADES[(row+i)%8]));
@@ -609,7 +686,7 @@ function place(i,r,c){
     beams(res,cc,cr);
     const prev=res.before,allClear=board.every(v=>!v);let maxD=0;
     render(()=>{res.cl.forEach(k=>{const el=cellEls[k],dist=Math.hypot((k/N|0)+.5-cr,k%N+.5-cc),d=Math.round(dist*35);maxD=Math.max(maxD,d);
-      el.className='c f clr';el.style.setProperty('--g',SHADES[(prev[k]-1)%8]);el.style.setProperty('--d',d+'ms');
+      el.className='c f clr';el.style.setProperty('--g',SHADES[(prev[k]-1)%8]);el.style.setProperty('--d',d+'ms');el.style.setProperty('--rot',((Math.random()-.5)*90|0)+'deg');
       setTimeout(()=>burst(k,SHADES[(prev[k]-1)%8],streak>2?9:6),d+90)});landing()});
     setTimeout(()=>{
       // Always restore the cleared cells, even mid-drag; a full render would reset the tray, so skip that while dragging
@@ -725,8 +802,27 @@ $('diffs').addEventListener('click',e=>{
   const b=e.target.closest('.diff');if(!b||b.dataset.diff===settings.diff)return;
   if(!over)save();settings.diff=b.dataset.diff;saveSettings();drawDiffs();sfx.click();startDifficulty();
 });
+const prevCells=[];
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='c';$('animPrev').append(d);prevCells.push(d)}
+let prevT=[];
+function previewAnim(){
+  prevT.forEach(clearTimeout);prevT=[];
+  prevCells.forEach((el,i)=>{el.className='c';el.style.removeProperty('--g')});
+  prevCells.forEach((el,i)=>prevT.push(setTimeout(()=>{el.className='c f land';el.style.setProperty('--g',SHADES[i%8]);if(i===7)sfx.place()},i*70)));
+  prevT.push(setTimeout(()=>{
+    sfx.clear(1,2);
+    prevCells.forEach((el,i)=>{const d=Math.abs(i-3.5)*35|0;el.className='c f clr';el.style.setProperty('--d',d+'ms');el.style.setProperty('--rot',((Math.random()-.5)*90|0)+'deg');
+      prevT.push(setTimeout(()=>burst(0,SHADES[i%8],6,el),d+90))});
+  },900));
+  prevT.push(setTimeout(()=>prevCells.forEach(el=>{el.className='c';el.style.removeProperty('--g')}),1700));
+}
+function drawAnims(){
+  $('anims').innerHTML=Object.entries(ANIMS).map(([k,a])=>`<button class="anim${k===settings.anim?' sel':''}" data-anim="${k}" aria-pressed="${k===settings.anim}">${a.name}</button>`).join('');
+  $('animInfo').textContent=AN().info;
+}
+$('anims').addEventListener('click',e=>{const b=e.target.closest('.anim');if(!b)return;settings.anim=b.dataset.anim;saveSettings();applyAnim();drawAnims();previewAnim()});
 function syncSettings(){
-  drawDiffs();drawThemes();drawPacks();
+  drawDiffs();drawAnims();drawThemes();drawPacks();
   for(const id in TOG)$(id).checked=!!settings[TOG[id]];
   $('sVol').value=settings.volume;
   document.querySelectorAll('#sLift button').forEach(b=>b.classList.toggle('sel',b.dataset.v===settings.lift));
