@@ -141,7 +141,7 @@ class GameView(
         trayR.set(x0, y, x0 + cw, y + tH); y += tH + gap
         val sw = (cw - 20 * dp) / 3
         for (i in 0..2) slotR[i].set(x0 + i * (sw + 10 * dp), trayR.top, x0 + i * (sw + 10 * dp) + sw, trayR.bottom)
-        miniSize = cl(min((cw - 20 * dp) / 3 / 5.4f, tH / 5.2f), 12 * dp, 44 * dp)
+        miniSize = cl(min((sw - 28 * dp) / 5.2f, tH / 5.2f), 12 * dp, 44 * dp) // 5-long bars keep a margin
         statsR.set(x0, y, x0 + cw, y + sH); y += sH + gap
         for (i in 0..2) statR[i].set(x0 + i * (sw + 10 * dp), statsR.top, x0 + i * (sw + 10 * dp) + sw, statsR.bottom)
         btnRow.set(x0, y, x0 + cw, y + bH)
