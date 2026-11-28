@@ -1,0 +1,7 @@
+# signing keys and build output stay local
+*.keystore
+*.jks
+*.apk
+*.dex
+*.axml
+android/build/
