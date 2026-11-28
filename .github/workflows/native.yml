@@ -1,0 +1,41 @@
+name: Native APK
+on:
+  push:
+    branches: [main]
+    paths: ["native/**", "tools/render_sounds.py", ".github/workflows/native.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Bundle sounds (pre-rendered from the web synth)
+        run: python3 tools/render_sounds.py native/app/src/main/assets/sounds
+      - name: Bundle fonts (SIL Open Font License)
+        run: |
+          set -e
+          d=native/app/src/main/assets/fonts; mkdir -p $d
+          curl -fsSL -o $d/ArchivoBlack-Regular.ttf https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+          curl -fsSL -o $d/OFL-ArchivoBlack.txt https://github.com/google/fonts/raw/main/ofl/archivoblack/OFL.txt
+          curl -fsSL -o "$d/Inter.ttf" "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          curl -fsSL -o $d/OFL-Inter.txt https://github.com/google/fonts/raw/main/ofl/inter/OFL.txt
+          ls -la $d
+      - name: Build release APK
+        run: gradle -p native assembleRelease --no-daemon --stacktrace
+      - name: Publish build to the ci-builds branch
+        run: |
+          set -e
+          apk=native/app/build/outputs/apk/release/app-release-unsigned.apk
+          ls -la $apk
+          mkdir pub && cp $apk pub/OpenBlast-native-unsigned.apk
+          echo "${GITHUB_SHA}" > pub/SOURCE_COMMIT
+          cd pub && git init -q && git checkout -q -b ci-builds
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -q -m "Native build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-builds

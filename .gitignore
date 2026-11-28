@@ -5,3 +5,10 @@
 *.dex
 *.axml
 android/build/
+
+# native build outputs
+native/.gradle/
+native/app/build/
+native/build/
+native/app/src/main/assets/
+native/local.properties
