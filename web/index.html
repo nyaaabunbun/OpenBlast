@@ -20,12 +20,12 @@
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
-.wrap{max-width:520px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.wrap{max-width:calc(var(--cw,492px) + 28px);margin:0 auto;padding:14px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:var(--gap,12px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font:400 clamp(30px,8vw,42px)/1.05 "Archivo Black",Impact,sans-serif;margin:0;letter-spacing:-.01em;background:var(--rb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s linear infinite}
+h1{font:400 clamp(30px,calc(var(--cw,400px)*.085),56px)/1.05 "Archivo Black",Impact,sans-serif;margin:0;letter-spacing:-.01em;background:var(--rb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s linear infinite}
 @keyframes slide{to{background-position:-200% 0}}
 .icons{display:flex;gap:8px}
-.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;background:transparent;border:2px solid var(--ink);color:var(--ink);cursor:pointer;padding:0;animation:none}
+.ib{width:clamp(44px,calc(var(--cw,400px)*.1),56px);height:clamp(44px,calc(var(--cw,400px)*.1),56px);flex:none;display:grid;place-items:center;background:transparent;border:2px solid var(--ink);color:var(--ink);cursor:pointer;padding:0;animation:none}
 .ib svg{width:22px;height:22px}
 .ib:active{transform:scale(.92)}
 .case{background:var(--case);padding:clamp(8px,2.4vw,14px);position:relative;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 var(--heat,0px) calc(var(--heat,0px)/5) var(--c6);transition:box-shadow .6s;isolation:isolate}
@@ -64,7 +64,7 @@ h1{font:400 clamp(30px,8vw,42px)/1.05 "Archivo Black",Impact,sans-serif;margin:0
 .co.big{font-size:clamp(18px,5.6vw,27px);background:var(--rb);background-size:200% 100%;color:var(--btn);border-left:0;animation:coIn .5s cubic-bezier(.2,1.5,.4,1) both,slide 2s linear infinite,coOut .35s ease-in forwards;animation-delay:0s,0s,var(--life,2.2s)}
 @keyframes coIn{from{transform:translateX(-48px) skewX(-14deg);opacity:0}}
 @keyframes coOut{to{transform:translateX(48px) skewX(14deg);opacity:0}}
-#tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(110px,30vw,140px);touch-action:none}
+#tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:var(--th,clamp(110px,30vw,140px));touch-action:none}
 .slot{background:var(--case);display:grid;place-items:center;cursor:grab;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .slot.lifted .mini,.slot.used .mini{visibility:hidden}
 .slot.dead .mini{opacity:.25}
@@ -77,10 +77,10 @@ h1{font:400 clamp(30px,8vw,42px)/1.05 "Archivo Black",Impact,sans-serif;margin:0
 .drag i{display:block}
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--case);padding:10px 12px;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.stat b{font:400 clamp(22px,6vw,28px)/1.1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.stat{background:var(--case);padding:clamp(8px,calc(var(--cw,400px)*.022),16px) 12px;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.stat b{font:400 clamp(22px,calc(var(--cw,400px)*.065),40px)/1.1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
 :root[data-light="1"] .stat b{color:var(--ink)}
-.stat span{font-size:13px;color:var(--mute)}
+.stat span{font-size:clamp(13px,calc(var(--cw,400px)*.03),16px);color:var(--mute)}
 .stat span.warn{color:var(--c0);animation:blink 1s ease-in-out infinite alternate}.stat span.safe{color:var(--c3)}
 @keyframes blink{to{opacity:.45}}
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0 4px}
@@ -90,7 +90,7 @@ h1{font:400 clamp(30px,8vw,42px)/1.05 "Archivo Black",Impact,sans-serif;margin:0
 #combo.hot{background:var(--rb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 1.5s linear infinite}
 .row{display:flex;gap:10px}
 button{font:700 16px Inter,sans-serif;cursor:pointer;transition:transform .12s;color:var(--ink)}
-.btn{flex:1;min-height:46px;background:var(--rb);background-size:200% 100%;color:var(--btn);border:0;animation:slide 8s linear infinite}
+.btn{flex:1;min-height:clamp(46px,calc(var(--cw,400px)*.1),64px);font-size:clamp(16px,calc(var(--cw,400px)*.036),20px);background:var(--rb);background-size:200% 100%;color:var(--btn);border:0;animation:slide 8s linear infinite}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);animation:none}
 button:active{transform:scale(.96)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
@@ -331,6 +331,22 @@ const boardEl=$('board'),trayEl=$('tray'),scoreEl=$('score'),bestEl=$('best'),co
 const caseEl=document.querySelector('.case');
 for(let i=0;i<N*N;i++){const d=document.createElement('div');d.className='c';boardEl.append(d)}
 const cellEls=[...boardEl.children];
+function fit(){
+  const q=x=>document.querySelector(x),rs=document.documentElement.style,wrap=q('.wrap');
+  const H=innerHeight,pad=14,cp=parseFloat(getComputedStyle(caseEl).paddingLeft)||10,g0=12;
+  const maxW=Math.min(innerWidth,1000)-pad*2;
+  let shrink=0;
+  for(let pass=0;pass<4;pass++){
+    const fixed=q('header').offsetHeight+q('.stats').offsetHeight+q('.row').offsetHeight+pad*2+cp*2+6+g0*4;
+    let th=Math.max(110,Math.min(200,maxW*.27)),bs=0;
+    for(let k=0;k<2;k++){bs=Math.max(240,Math.min(maxW-cp*2,H-fixed-th)-shrink);th=Math.max(110,Math.min(220,(bs+cp*2)*.27))}
+    const cw=bs+cp*2;let left=H-(fixed+th+bs);
+    if(left>0){const add=Math.max(0,Math.min(left*.6,cw*.5-th));th+=add;left-=add} // spare height goes to the tray first
+    rs.setProperty('--cw',cw+'px');rs.setProperty('--th',th+'px');rs.setProperty('--gap',(g0+Math.max(0,Math.min(28,left/5)))+'px');
+    const over=wrap.scrollHeight-H; // measure for real and correct any rounding or font-size drift
+    if(over<=0||bs<=240)break;shrink+=over+1;
+  }
+}
 
 let lastPlaceT=0,lastWasClear=false,setT=0,setClears=0,cleanSets=0,nextMile=1000,bestBefore=0,bestAnnounced=false,playT0=Date.now(),timeMarks=new Set();
 let board,tray,score,streak,setClear=false,fresh=false,shown=0,best=0,over=false,hintT=0;
@@ -385,7 +401,7 @@ function render(marks){
   comboEl.textContent=streak?'×'+streak:'—';
   const lbl=$('comboLbl');lbl.textContent=streak?(setClear?'Safe this set':'Clear to keep'):'Combo';lbl.className=streak?(setClear?'safe':'warn'):'';
   caseEl.style.setProperty('--heat',Math.min(44,streak*4)+'px');comboEl.classList.toggle('hot',streak>=2);caseEl.classList.toggle('hotc',streak>=3);
-  const ms=Math.max(12,Math.min(22,Math.floor(trayEl.clientWidth/3/6)));
+  const ms=Math.max(12,Math.min(44,Math.floor(Math.min((trayEl.clientWidth-20)/3/5.4,trayEl.clientHeight/5.2))));
   trayEl.innerHTML=tray.map((t,i)=>{
     if(!t)return`<div class="slot used" data-i="${i}"></div>`;
     const p=P[t.id],dead=!anyFit(board,p);
@@ -574,7 +590,8 @@ function end(commit){
 addEventListener('pointermove',move);
 addEventListener('pointerup',()=>end(true));
 addEventListener('pointercancel',()=>end(false));
-addEventListener('resize',()=>{sizeFx();if(!drag)render()});
+addEventListener('resize',()=>{sizeFx();fit();if(!drag)render()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fit();if(!drag)render()});
 
 $('hintBtn').addEventListener('click',()=>{
   if(over)return;sfx.click();
@@ -629,6 +646,7 @@ $('resetBest').addEventListener('click',e=>{
   bestEl.textContent=best;e.target.textContent='Best score reset';sfx.lost();
 });
 
+fit();fit(); // second pass picks up header/stat sizes that depend on --cw
 if(load()){fresh=true;resetHooks();render();checkOver()}else newGame();
 }
 </script>
