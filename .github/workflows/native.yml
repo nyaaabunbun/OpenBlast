@@ -28,13 +28,35 @@ jobs:
           ls -la $d
       - name: Build release APK
         run: gradle -p native assembleRelease --no-daemon --stacktrace
-      - name: Publish build to the ci-builds branch
+      - name: Stage build (+ throwaway debug signature for the emulator only)
         run: |
           set -e
           apk=native/app/build/outputs/apk/release/app-release-unsigned.apk
-          ls -la $apk
           mkdir pub && cp $apk pub/OpenBlast-native-unsigned.apk
           echo "${GITHUB_SHA}" > pub/SOURCE_COMMIT
+          keytool -genkeypair -keystore dbg.jks -storepass android -keypass android -alias dbg -keyalg RSA -keysize 2048 -validity 1000 -dname CN=dbg
+          $ANDROID_HOME/build-tools/35.0.0/apksigner sign --ks dbg.jks --ks-pass pass:android --out pub/debug.apk $apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator smoke test
+        continue-on-error: true
+        timeout-minutes: 25
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash tools/smoke.sh
+      - name: Publish build to the ci-builds branch
+        if: always()
+        run: |
+          set -e
+          rm -f pub/debug.apk
           cd pub && git init -q && git checkout -q -b ci-builds
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add . && git commit -q -m "Native build of ${GITHUB_SHA}"
