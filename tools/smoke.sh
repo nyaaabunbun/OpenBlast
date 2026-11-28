@@ -3,6 +3,7 @@
 set -x
 out=pub
 adb install -r $out/debug.apk
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell am start -W -n com.openblast.game/.MainActivity
 sleep 8
 adb exec-out screencap -p > $out/smoke1-start.png

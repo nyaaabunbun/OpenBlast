@@ -2,7 +2,7 @@ name: Native APK
 on:
   push:
     branches: [main]
-    paths: ["native/**", "tools/render_sounds.py", ".github/workflows/native.yml"]
+    paths: ["native/**", "tools/render_sounds.py", "tools/smoke.sh", ".github/workflows/native.yml"]
   workflow_dispatch:
 permissions:
   contents: write
