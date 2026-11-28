@@ -16,7 +16,6 @@
 --c0:#ff4d4d;--c1:#ff9a3c;--c2:#ffd93d;--c3:#5ee06a;--c4:#3ad6d6;--c5:#4d8bff;--c6:#9b6bff;--c7:#ff5fc1;
 --rb:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c0))}
 :root[data-light="1"]{color-scheme:light}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 *{box-sizing:border-box;min-width:0;border-radius:0!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
@@ -30,32 +29,44 @@ h1{font:400 clamp(30px,calc(var(--cw,400px)*.085),56px)/1.05 "Archivo Black",Imp
 .ib svg{width:22px;height:22px}
 .ib:active{transform:scale(.92)}
 .case{background:var(--case);padding:clamp(8px,2.4vw,14px);position:relative;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 var(--heat,0px) calc(var(--heat,0px)/5) var(--c6);transition:box-shadow .6s;isolation:isolate}
-.case::before{content:"";position:absolute;inset:-3px;z-index:-1;background:conic-gradient(from var(--a),var(--c0),var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c0));animation:spin 5s linear infinite}
+.ring{position:absolute;inset:-3px;z-index:-1;overflow:hidden;pointer-events:none}
+.ring::before{content:"";position:absolute;left:-25%;top:-25%;width:150%;height:150%;background:conic-gradient(var(--c0),var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c0));animation:spin 5s linear infinite;will-change:transform}
 .case::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--case)}
-@keyframes spin{to{--a:360deg}}
-.case.hotc::before{animation-duration:1.2s;filter:brightness(1.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.case.hotc .ring::before{animation-duration:1.2s}
+.case.hotc .ring{filter:brightness(1.3)}
 .shake1{animation:shake .25s}.shake2{animation:shake .4s}.shake3{animation:shake .55s}
 @keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,3px)}}
 #board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;aspect-ratio:1;touch-action:none}
 .c{background:var(--well);box-shadow:inset 0 2px 0 rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.06);position:relative}
-.c::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+.c::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
+.c.land::after,.c.clr::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:#fff;z-index:1}
+.c.land::after{animation:flashL .35s ease-out}
+@keyframes flashL{0%{opacity:.55}100%{opacity:0}}
+.c.clr::after{animation:flashC .55s ease-out forwards;animation-delay:var(--d,0ms)}
+@keyframes flashC{0%{opacity:0}18%{opacity:.75;transform:scale(1.1)}60%{opacity:0;transform:scale(.6)}100%{opacity:0}}
 .c.f::before,.t{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--g);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 4px 0 0 rgba(255,255,255,.18),inset 0 -4px 0 rgba(0,0,0,.32),inset -4px 0 0 rgba(0,0,0,.18)}
 .c.f::before{opacity:1;box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 4px 0 0 rgba(255,255,255,.18),inset 0 -4px 0 rgba(0,0,0,.32),inset -4px 0 0 rgba(0,0,0,.18),0 0 10px -2px var(--g)}
 .c.gh::before{opacity:.5;background:var(--g);animation:breathe .9s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.32}to{opacity:.62}}
-.c.hit::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%) 0 0/250% 100%,rgba(255,255,255,.18);outline:2px solid rgba(255,255,255,.85);outline-offset:-2px;animation:shim .7s linear infinite}
-@keyframes shim{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
+.c.hit::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.2);outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+#hits{position:absolute;inset:0;pointer-events:none;z-index:3}
+.lh{position:absolute;overflow:hidden}
+.lh::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);animation:sweep .8s linear infinite;will-change:transform}
+.lh.col::before{background:linear-gradient(200deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);animation-name:sweepy}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes sweepy{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 .c.hint{outline:3px dashed #fff;outline-offset:-3px}
 .c.land::before{animation:land .42s cubic-bezier(.22,1.4,.36,1)}
-@keyframes land{0%{transform:scale(1.18);filter:brightness(1.9)}55%{transform:scale(.95);filter:brightness(1.1)}100%{transform:none;filter:none}}
+@keyframes land{0%{transform:scale(1.18)}55%{transform:scale(.95)}100%{transform:none}}
 .c.clr{z-index:2}
 .c.clr::before{opacity:1;animation:dissolve .55s cubic-bezier(.55,0,.8,.3) forwards;animation-delay:var(--d,0ms)}
-@keyframes dissolve{0%{transform:none}18%{transform:scale(1.1);filter:brightness(2.6) saturate(1.4)}100%{transform:scale(.1) rotate(45deg);opacity:0;filter:brightness(3)}}
+@keyframes dissolve{0%{transform:none}18%{transform:scale(1.1)}100%{transform:scale(.1) rotate(45deg);opacity:0}}
 .c.dim::before{animation:dim .6s forwards;animation-delay:var(--d,0ms)}
 @keyframes dim{to{filter:grayscale(1) brightness(.45)}}
-.c.wave::before{animation:wave 1s ease-out;animation-delay:var(--d,0ms)}
-@keyframes wave{0%{opacity:0}30%{opacity:.95;background:var(--g);box-shadow:0 0 18px var(--g)}100%{opacity:0}}
-.beam{position:absolute;pointer-events:none;z-index:4;mix-blend-mode:screen;animation:beamx .6s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0ms);opacity:0}
+.c.wave::before{background:var(--g);box-shadow:0 0 18px var(--g);animation:wave 1s ease-out;animation-delay:var(--d,0ms)}
+@keyframes wave{0%{opacity:0}30%{opacity:.95}100%{opacity:0}}
+.beam{position:absolute;pointer-events:none;z-index:4;will-change:transform,opacity;animation:beamx .6s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0ms);opacity:0}
 .beam.row{background:linear-gradient(180deg,transparent,rgba(255,255,255,.95) 50%,transparent),linear-gradient(90deg,transparent,var(--g),transparent);box-shadow:0 0 22px 4px var(--g)}
 .beam.col{background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 50%,transparent),linear-gradient(180deg,transparent,var(--g),transparent);box-shadow:0 0 22px 4px var(--g);animation-name:beamy}
 @keyframes beamx{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.15);opacity:0}}
@@ -74,14 +85,16 @@ h1{font:400 clamp(30px,calc(var(--cw,400px)*.085),56px)/1.05 "Archivo Black",Imp
 .mini i{width:var(--s);height:var(--s);display:block}
 .mini.fresh{animation:deal .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0ms)}
 @keyframes deal{from{transform:translateY(30px) scale(.4) rotate(-12deg);opacity:0}}
-.drag{position:fixed;left:0;top:0;display:grid;pointer-events:none;z-index:9;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.drag{position:fixed;left:0;top:0;display:grid;pointer-events:none;z-index:9;will-change:transform;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 .drag i{display:block}
-#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;display:none}
 /* animation packs: Blast is the default rules above; the others override per piece of motion */
 [data-anim=smooth] .c.land::before{animation:landS .38s ease-out}
 @keyframes landS{from{opacity:.15;transform:scale(.86)}}
 [data-anim=smooth] .c.clr::before{animation:clrS .55s ease-in forwards;animation-delay:var(--d,0ms)}
-@keyframes clrS{30%{filter:brightness(1.6)}100%{opacity:0;transform:scale(.9)}}
+@keyframes clrS{100%{opacity:0;transform:scale(.9)}}
+[data-anim=smooth] .c.clr::after{animation-name:flashS}
+@keyframes flashS{30%{opacity:.3}100%{opacity:0}}
 [data-anim=smooth] .mini.fresh{animation:dealS .55s ease-out both;animation-delay:var(--d,0ms)}
 @keyframes dealS{from{opacity:0;transform:translateY(14px)}}
 [data-anim=smooth] #pop .ch{animation:chS .45s ease-out both;animation-delay:calc(var(--i)*22ms)}
@@ -89,28 +102,30 @@ h1{font:400 clamp(30px,calc(var(--cw,400px)*.085),56px)/1.05 "Archivo Black",Imp
 [data-anim=pixel] .c.land::before{animation:landP .3s steps(3)}
 @keyframes landP{0%{transform:scale(1.3)}100%{transform:none}}
 [data-anim=pixel] .c.clr::before{animation:clrP .48s steps(4) forwards;animation-delay:var(--d,0ms)}
-@keyframes clrP{0%{filter:brightness(2.2)}50%{transform:scale(.6);filter:brightness(1.5)}100%{transform:scale(0);opacity:0}}
+@keyframes clrP{50%{transform:scale(.6)}100%{transform:scale(0);opacity:0}}
+[data-anim=pixel] .c.clr::after{animation-timing-function:steps(3)}
 [data-anim=pixel] .mini.fresh{animation:dealP .4s steps(4) both;animation-delay:var(--d,0ms)}
 @keyframes dealP{from{transform:translateY(28px);opacity:0}}
 [data-anim=pixel] #pop .ch{animation:chP .32s steps(3) both;animation-delay:calc(var(--i)*40ms)}
 @keyframes chP{from{transform:translateY(-.8em);opacity:0}}
-[data-anim=pixel] #pop{filter:drop-shadow(3px 3px 0 #000)}
+[data-anim=pixel] #pop .ch,[data-anim=pixel] #pop small{text-shadow:3px 3px 0 #000}
 [data-anim=pixel] .co{animation-timing-function:steps(4),steps(3)}
 [data-anim=neon] .c.f::before{box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.32),0 0 16px 1px var(--g)}
 [data-anim=neon] .c.land::before{animation:landN .55s ease-out}
-@keyframes landN{0%{box-shadow:0 0 34px 10px var(--g);filter:brightness(2.4)}}
+@keyframes landN{from{transform:scale(1.12)}}
+[data-anim=neon] .c.land::after,[data-anim=neon] .c.clr::after{background:rgba(255,255,255,.55);box-shadow:0 0 34px 10px var(--g)}
 [data-anim=neon] .c.clr::before{animation:clrN .65s ease-out forwards;animation-delay:var(--d,0ms)}
-@keyframes clrN{30%{filter:brightness(3);box-shadow:0 0 34px 12px var(--g)}100%{opacity:0;filter:brightness(4) blur(5px);transform:scale(1.35)}}
+@keyframes clrN{100%{opacity:0;transform:scale(1.35)}}
 [data-anim=neon] .beam{animation-duration:.95s}
 [data-anim=neon] .mini.fresh{animation:dealN .6s ease-out both;animation-delay:var(--d,0ms)}
-@keyframes dealN{0%{opacity:0;filter:brightness(3) blur(6px)}}
+@keyframes dealN{0%{opacity:0;transform:scale(1.25)}}
 [data-anim=neon] #pop .ch{animation:chN .65s ease-out both;animation-delay:calc(var(--i)*30ms)}
-@keyframes chN{0%{opacity:0;filter:blur(8px) brightness(3)}60%{opacity:1;filter:blur(0) brightness(1.6)}}
-[data-anim=neon] #pop{filter:drop-shadow(0 0 8px var(--c4)) drop-shadow(0 0 18px var(--c6))}
+@keyframes chN{0%{opacity:0;transform:scale(1.6)}60%{opacity:1;transform:scale(.95)}}
+[data-anim=neon] #pop .ch{text-shadow:0 0 8px var(--c4),0 0 18px var(--c6)}
 [data-anim=shatter] .c.land::before{animation:landSh .26s ease-in}
 @keyframes landSh{0%{transform:translateY(-35%);opacity:.5}80%{transform:translateY(5%)}}
 [data-anim=shatter] .c.clr::before{animation:clrSh .52s cubic-bezier(.5,0,1,.5) forwards;animation-delay:var(--d,0ms)}
-@keyframes clrSh{0%{transform:none}15%{transform:translate(2px,-3px) rotate(4deg);filter:brightness(1.9)}100%{transform:translateY(150%) rotate(var(--rot,25deg)) scale(.6);opacity:0}}
+@keyframes clrSh{0%{transform:none}15%{transform:translate(2px,-3px) rotate(4deg)}100%{transform:translateY(150%) rotate(var(--rot,25deg)) scale(.6);opacity:0}}
 [data-anim=shatter] .mini.fresh{animation:dealSh .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0ms)}
 @keyframes dealSh{from{transform:translateY(-40px) rotate(-10deg);opacity:0}}
 [data-anim=shatter] #pop .ch{animation:chSh .48s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--i)*24ms)}
@@ -147,9 +162,9 @@ button{font:700 16px Inter,sans-serif;cursor:pointer;transition:transform .12s;c
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);animation:none}
 button:active{transform:scale(.96)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
-#pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 clamp(26px,8.5vw,44px)/1.1 "Archivo Black",sans-serif;text-align:center;filter:drop-shadow(0 3px 0 rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(255,255,255,.25));pointer-events:none;opacity:0;white-space:nowrap;z-index:5}
-#pop .ch{display:inline-block;color:var(--k);animation:ch .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*26ms)}
-#pop small{display:block;font-size:.5em;color:#fff;animation:ch .5s .18s cubic-bezier(.2,1.6,.4,1) both}
+#pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 clamp(26px,8.5vw,44px)/1.1 "Archivo Black",sans-serif;text-align:center;pointer-events:none;opacity:0;white-space:nowrap;z-index:5}
+#pop .ch{display:inline-block;color:var(--k);text-shadow:0 3px 0 rgba(0,0,0,.75),0 0 14px rgba(255,255,255,.25);animation:ch .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*26ms)}
+#pop small{display:block;font-size:.5em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.75);animation:ch .5s .18s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes ch{from{transform:translateY(.7em) scale(.2) rotate(-24deg);opacity:0}}
 #pop.on{animation:rise 1.35s cubic-bezier(.3,0,.3,1)}
 @keyframes rise{0%{opacity:1;transform:translate(-50%,-50%)}70%{opacity:1;transform:translate(-50%,-60%)}100%{opacity:0;transform:translate(-50%,-95%)}}
@@ -207,8 +222,9 @@ input[type=range]{width:140px;accent-color:var(--c5)}
       <button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><rect x="14" y="4.5" width="4" height="5"/><rect x="8" y="14.5" width="4" height="5"/></svg></button>
     </div>
   </header>
-  <div class="case">
+  <div class="case"><div class="ring"></div>
     <div id="board" aria-label="8 by 8 board"></div>
+    <div id="hits"></div>
     <div id="pop"></div>
     <div id="calls"></div>
     <div id="over"><h2>Out of moves</h2><p id="ovtxt"></p><button class="btn alt" id="overUndo" hidden>Undo last move</button><button class="btn" id="again">Play again</button></div>
@@ -568,7 +584,8 @@ function tweenScore(){
 
 // ---- particles ----
 const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
-function sizeFx(){const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0)}
+let DPR=1;
+function sizeFx(){DPR=Math.min(devicePixelRatio||1,2);fx.width=Math.round(innerWidth*DPR);fx.height=Math.round(innerHeight*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
 sizeFx();
 function burst(k,col,n,elx){
   if(RM||!settings.particles)return;
@@ -579,22 +596,36 @@ function burst(k,col,n,elx){
       r:A.pixel?0:Math.random()*6,vr:A.pixel?0:(Math.random()-.5)*(A.shard?.25:.4),life:1,c:Math.random()<.2&&!A.shard?'#fff':col,g:A.grav,dk:A.decay,px:A.pixel,tri:A.shard})}
   for(let i=0;i<A.spark;i++){const a=Math.random()*Math.PI*2,v=(A.trail?2:1)+Math.random()*(A.trail?4:3);
     parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:(A.trail?4:6)+Math.random()*6,r:0,vr:.2,life:1,c:col,sp:1,g:A.grav*.5,dk:A.decay*1.8})}
-  if(!raf)raf=requestAnimationFrame(tick);
+  if(parts.length>MAXP)parts.splice(0,parts.length-MAXP);
+  if(!raf){fx.style.display='block';raf=requestAnimationFrame(tick)}
 }
-let lastT=0;
+let lastT=0,dirty=null;
+const MAXP=420;
 function tick(t){
   const dt=lastT?Math.min(3,(t-lastT)/16.67):1;lastT=t;
-  if(AN().trail){ctx.save();ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(0,0,innerWidth,innerHeight);ctx.restore()}
-  else ctx.clearRect(0,0,innerWidth,innerHeight);
-  parts=parts.filter(p=>p.life>0);
-  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=Math.pow(.98,dt);p.r+=p.vr*dt;p.life-=p.dk*dt;
-    ctx.save();ctx.globalCompositeOperation=p.sp?'lighter':'source-over';ctx.globalAlpha=Math.max(0,p.life);
-    const x=p.px?Math.round(p.x/4)*4:p.x,y=p.px?Math.round(p.y/4)*4:p.y;ctx.translate(x,y);ctx.rotate(p.r);ctx.fillStyle=p.c;
-    const sz=p.px?Math.round(p.s/4)*4||4:p.s*(p.sp?p.life:1);
-    if(p.tri){ctx.beginPath();ctx.moveTo(-sz/2,sz/2);ctx.lineTo(sz/2,sz/3);ctx.lineTo(-sz/6,-sz/2);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-sz/2,sz/2-2,sz*.6,2)}
-    else ctx.fillRect(-sz/2,-sz/2,sz,sz);
-    ctx.restore()}
-  if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;lastT=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+  // only touch the part of the canvas particles have visited since this burst began
+  if(dirty){
+    if(AN().trail){ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='rgba(0,0,0,.28)';ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillRect(dirty[0],dirty[1],dirty[2]-dirty[0],dirty[3]-dirty[1])}
+    else{ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(dirty[0],dirty[1],dirty[2]-dirty[0],dirty[3]-dirty[1])}
+  }
+  let n=0,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(let i=0;i<parts.length;i++){const p=parts[i];
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=Math.pow(.98,dt);p.r+=p.vr*dt;p.life-=p.dk*dt;
+    if(p.life>0&&p.y<innerHeight+60){parts[n++]=p;const m=p.s+4;if(p.x-m<x0)x0=p.x-m;if(p.y-m<y0)y0=p.y-m;if(p.x+m>x1)x1=p.x+m;if(p.y+m>y1)y1=p.y+m}}
+  parts.length=n;
+  for(let pass=0;pass<2;pass++){ // pass 0: debris, pass 1: additive sparks (one composite switch per frame)
+    ctx.globalCompositeOperation=pass?'lighter':'source-over';
+    for(let i=0;i<n;i++){const p=parts[i];if(!!p.sp!==!!pass)continue;
+      ctx.globalAlpha=p.life;ctx.fillStyle=p.c;
+      const x=p.px?Math.round(p.x/4)*4:p.x,y=p.px?Math.round(p.y/4)*4:p.y,sz=p.px?(Math.round(p.s/4)*4||4):p.s*(p.sp?p.life:1);
+      if(p.r){const c=Math.cos(p.r)*DPR,sn=Math.sin(p.r)*DPR;ctx.setTransform(c,sn,-sn,c,x*DPR,y*DPR)}else ctx.setTransform(DPR,0,0,DPR,x*DPR,y*DPR);
+      if(p.tri){ctx.beginPath();ctx.moveTo(-sz/2,sz/2);ctx.lineTo(sz/2,sz/3);ctx.lineTo(-sz/6,-sz/2);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-sz/2,sz/2-2,sz*.6,2)}
+      else ctx.fillRect(-sz/2,-sz/2,sz,sz);
+    }
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(n){dirty=dirty?[Math.min(dirty[0],x0),Math.min(dirty[1],y0),Math.max(dirty[2],x1),Math.max(dirty[3],y1)]:[x0,y0,x1,y1];raf=requestAnimationFrame(tick)}
+  else{if(dirty)ctx.clearRect(dirty[0]-2,dirty[1]-2,dirty[2]-dirty[0]+4,dirty[3]-dirty[1]+4);dirty=null;raf=0;lastT=0;fx.style.display='none'}
 }
 function shake(n){n=Math.round(n*AN().shake);if(!settings.shake||n<=0)return;caseEl.classList.remove('shake1','shake2','shake3');void caseEl.offsetWidth;caseEl.classList.add('shake'+Math.min(3,n))}
 
@@ -691,7 +722,7 @@ function place(i,r,c){
     setTimeout(()=>{
       // Always restore the cleared cells, even mid-drag; a full render would reset the tray, so skip that while dragging
       res.cl.forEach(k=>{const el=cellEls[k],v=board[k];el.className='c'+(v?' f':'');el.style.removeProperty('--d');if(v)el.style.setProperty('--g',SHADES[(v-1)%8]);else el.style.removeProperty('--g')});
-      if(drag){drag.last&&move(drag.last);return}
+      if(drag){drag.key=undefined;drag.last&&move(drag.last);return}
       {render(landing);if(allClear&&!RM)cellEls.forEach((el,k)=>{el.classList.add('wave');el.style.setProperty('--g',SHADES[((k/N|0)+k%N)%8]);el.style.setProperty('--d',((k/N|0)+k%N)*45+'ms')})}},maxD+440);
   }else render(landing);
   checkOver();if(!over)save();
@@ -702,7 +733,8 @@ function place(i,r,c){
 // and rides a little above your finger (Touch lift in settings) so it stays visible.
 let drag=null;
 function pitch(){const a=cellEls[0].getBoundingClientRect(),b=cellEls[1].getBoundingClientRect();return{x0:a.left,y0:a.top,size:a.width,step:b.left-a.left}}
-function clearMarks(){for(const el of cellEls){el.classList.remove('gh','hit','hint');if(!el.classList.contains('f'))el.style.removeProperty('--g')}}
+const hitsEl=$('hits');
+function clearMarks(){if(hitsEl.firstChild)hitsEl.textContent='';for(const el of cellEls){if(el.classList.contains('gh')||el.classList.contains('hit')||el.classList.contains('hint')){el.classList.remove('gh','hit','hint');if(!el.classList.contains('f'))el.style.removeProperty('--g')}}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 trayEl.addEventListener('pointerdown',e=>{
   const slot=e.target.closest('.slot');if(!slot||over)return;
@@ -731,18 +763,30 @@ function move(e){
   drag.vt=clamp((e.clientX-drag.px)*.9,-9,9);drag.px=e.clientX;drag.left=left;drag.top=top;paintDrag();
   const c=Math.round((left-pt.x0)/pt.step),r=Math.round((top-pt.y0)/pt.step);
   drag.overBoard=r>-p.h&&c>-p.w&&r<N&&c<N;
+  const ok=fits(board,p,r,c),key=ok?r*N+c:-1;
+  if(key===drag.key)return; // same snapped spot: nothing on the board changes
+  drag.key=key;
   clearMarks();
-  if(fits(board,p,r,c)){
+  if(ok){
     drag.target=[r,c];
     if(settings.ghost){
-      const res=apply(board,p,r,c,drag.t.g);
-      for(const[dr,dc]of p.cells){const k=(r+dr)*N+c+dc;cellEls[k].classList.add('gh');cellEls[k].style.setProperty('--g',SHADES[(drag.t.g-1)%8])}
+      const res=apply(board,p,r,c,drag.t.g),col=SHADES[(drag.t.g-1)%8];
+      for(const[dr,dc]of p.cells){const k=(r+dr)*N+c+dc;cellEls[k].classList.add('gh');cellEls[k].style.setProperty('--g',col)}
       res.cl.forEach(k=>cellEls[k].classList.add('hit'));
+      lineHits(res);
     }
   }else drag.target=null;
 }
+function lineHits(res){
+  const cr0=caseEl.getBoundingClientRect(),a=cellEls[0].getBoundingClientRect(),z=cellEls[63].getBoundingClientRect(),st=(z.left-a.left)/7;
+  let h='';
+  res.rows.forEach(row=>h+=`<div class="lh" style="left:${a.left-cr0.left}px;top:${a.top-cr0.top+row*st}px;width:${z.right-a.left}px;height:${a.height}px"></div>`);
+  res.cols.forEach(col=>h+=`<div class="lh col" style="left:${a.left-cr0.left+col*st}px;top:${a.top-cr0.top}px;width:${a.width}px;height:${z.bottom-a.top}px"></div>`);
+  hitsEl.innerHTML=h;
+}
 function paintDrag(){const d=drag;d.el.style.transform=`translate(${d.left}px,${d.top}px) rotate(${d.tilt.toFixed(2)}deg) scale(${d.sc.toFixed(3)})`}
-function dragFrame(){if(!drag)return;drag.tilt+=(drag.vt-drag.tilt)*.22;drag.vt*=.82;drag.sc+=(1-drag.sc)*.3;paintDrag();requestAnimationFrame(dragFrame)}
+function dragFrame(){if(!drag)return;const pt=drag.tilt,ps=drag.sc;drag.tilt+=(drag.vt-drag.tilt)*.22;drag.vt*=.82;drag.sc+=(1-drag.sc)*.3;
+  if(Math.abs(drag.tilt-pt)>.01||Math.abs(drag.sc-ps)>.0005)paintDrag();requestAnimationFrame(dragFrame)}
 function end(commit){
   if(!drag)return;
   const d=drag;drag=null;d.el.remove();clearMarks();
