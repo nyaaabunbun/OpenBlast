@@ -419,7 +419,11 @@ function place(i,r,c){
     render(()=>{res.cl.forEach(k=>{const el=cellEls[k],dist=Math.hypot((k/N|0)+.5-cr,k%N+.5-cc),d=Math.round(dist*35);maxD=Math.max(maxD,d);
       el.className='c f clr';el.style.setProperty('--g',SHADES[(prev[k]-1)%8]);el.style.setProperty('--d',d+'ms');
       setTimeout(()=>burst(k,SHADES[(prev[k]-1)%8],streak>2?9:6),d+90)});landing()});
-    setTimeout(()=>{if(!drag){render(landing);if(allClear&&!RM)cellEls.forEach((el,k)=>{el.classList.add('wave');el.style.setProperty('--g',SHADES[((k/N|0)+k%N)%8]);el.style.setProperty('--d',((k/N|0)+k%N)*45+'ms')})}},maxD+440);
+    setTimeout(()=>{
+      // Always restore the cleared cells, even mid-drag; a full render would reset the tray, so skip that while dragging
+      res.cl.forEach(k=>{const el=cellEls[k],v=board[k];el.className='c'+(v?' f':'');el.style.removeProperty('--d');if(v)el.style.setProperty('--g',SHADES[(v-1)%8]);else el.style.removeProperty('--g')});
+      if(drag){drag.last&&move(drag.last);return}
+      {render(landing);if(allClear&&!RM)cellEls.forEach((el,k)=>{el.classList.add('wave');el.style.setProperty('--g',SHADES[((k/N|0)+k%N)%8]);el.style.setProperty('--d',((k/N|0)+k%N)*45+'ms')})}},maxD+440);
   }else render(landing);
   checkOver();if(!over)save();
 }
@@ -452,6 +456,7 @@ trayEl.addEventListener('pointerdown',e=>{
 function move(e){
   if(!drag)return;
   const{p,pt,el,W,H,lift}=drag;
+  drag.last={clientX:e.clientX,clientY:e.clientY};
   const left=e.clientX-drag.fx*W,top=e.clientY-drag.fy*H-lift;
   el.style.transform=`translate(${left}px,${top}px)`;
   const c=Math.round((left-pt.x0)/pt.step),r=Math.round((top-pt.y0)/pt.step);
